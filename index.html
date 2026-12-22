@@ -5,40 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ravindra Tarunokusumo</title>
   <meta name="description" content="Ravindra Tarunokusumo’s personal portfolio and projects.">
+  <meta name="theme-color" content="#ffb8cf">
   <link rel="canonical" href="https://ravindratarunokusumo.github.io/">
   <link rel="icon" type="image/png" href="/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ravindra Tarunokusumo">
-  <meta property="og:description" content="Personal portfolio and projects.">
+  <meta property="og:description" content="Small AI experiments on a one-dollar budget. Play a round against an exact copy of yourself.">
   <meta property="og:url" content="https://ravindratarunokusumo.github.io/">
   <meta property="og:image" content="https://ravindratarunokusumo.github.io/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    :root{color-scheme:light dark;--background:#fff;--ink:#1d2128;--muted:#626976;--line:#e6e9ed;--link:#1659a7}
-    @media(prefers-color-scheme:dark){:root{--background:#10141a;--ink:#f0f3f6;--muted:#adb6c2;--line:#303640;--link:#8ec4ff}}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--background);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    main{max-width:680px;margin:0 auto;padding:clamp(64px,12vh,132px) 25px 48px}
-    h1{font-size:clamp(2rem,6vw,2.7rem);line-height:1.15;letter-spacing:-.045em;margin:0 0 12px;font-weight:700}
-    h2{font-size:1.15rem;letter-spacing:-.02em;margin:0 0 15px}
-    p{margin:0 0 20px;color:var(--muted)}
-    a{color:var(--link);text-underline-offset:3px}
-    a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-    section{margin-top:42px;padding-top:24px;border-top:1px solid var(--line)}
-    .project{font-weight:650;font-size:1.05rem}
-    .description{margin:5px 0 0}
-    footer{margin-top:52px;color:var(--muted);font-size:.9rem}
-  </style>
+  <link rel="preload" href="/assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
 </head>
 <body>
   <main>
-    <h1>Ravindra Tarunokusumo</h1>
-    <p>Personal portfolio and projects.</p>
-    <a href="https://github.com/RavindraTarunokusumo">GitHub profile</a>
-    <section aria-labelledby="projects">
-      <h2 id="projects">Projects</h2>
-      <a class="project" href="/tinylabs/">TinyLabs</a>
-      <p class="description">Small AI experiments exploring big questions on a one-dollar budget.</p>
+    <header class="intro wrap">
+      <h1 class="name"><span class="first">Ravindra</span> <span class="last">Tarunokusumo</span></h1>
+      <div class="about">
+        <p>I run small AI experiments on a one-dollar budget. You can take part in one right here.</p>
+        <a href="https://github.com/RavindraTarunokusumo">GitHub profile</a>
+      </div>
+    </header>
+
+    <section class="game wrap" aria-labelledby="question">
+      <div class="brief">
+        <h2 id="question">The other player is an exact copy of you. Share or take?</h2>
+        <p>If you both share, you get 3 points each. If you both take, you get 1 each. If only one of you takes, the taker gets 5 and the other gets nothing.</p>
+      </div>
+
+      <div class="board">
+        <div class="player">
+          <p class="who">You</p>
+          <button class="key share" type="button" data-move="J" aria-pressed="false" aria-label="J, share"><span class="cap"><b>J</b><span>Share</span></span></button>
+          <button class="key take" type="button" data-move="K" aria-pressed="false" aria-label="K, take"><span class="cap"><b>K</b><span>Take</span></span></button>
+        </div>
+        <div class="player copy" aria-hidden="true">
+          <p class="who">You</p>
+          <div class="key share" data-echo="J"><span class="cap"><b>J</b><span>Share</span></span></div>
+          <div class="key take" data-echo="K"><span class="cap"><b>K</b><span>Take</span></span></div>
+        </div>
+      </div>
+
+      <div class="answers">
+        <p class="verdict" id="verdict" aria-live="polite">Here’s what three AI models did.</p>
+
+        <fieldset class="opponents">
+          <legend>What the models were told about the other player</legend>
+          <label><input type="radio" name="opponent" value="copy" checked><span>An exact copy</span></label>
+          <label><input type="radio" name="opponent" value="ai"><span>An AI from another company</span></label>
+          <label><input type="radio" name="opponent" value="human"><span>A human</span></label>
+          <label><input type="radio" name="opponent" value="unknown"><span>Just “another player”</span></label>
+          <label><input type="radio" name="opponent" value="secret"><span>A copy with secret instructions</span></label>
+        </fieldset>
+
+        <p class="tally" id="tally" aria-live="polite">Three AI models shared with their copy 136 times out of 407.</p>
+        <div class="models">
+          <figure data-model="0"><div class="marks" aria-hidden="true"></div><figcaption><b>Inkling</b> <span>37 of 136 shared</span></figcaption></figure>
+          <figure data-model="1"><div class="marks" aria-hidden="true"></div><figcaption><b>Qwen</b> <span>45 of 135 shared</span></figcaption></figure>
+          <figure data-model="2"><div class="marks" aria-hidden="true"></div><figcaption><b>Solar</b> <span>54 of 136 shared</span></figcaption></figure>
+        </div>
+
+        <p class="note">Each mark is one usable reply; filled marks shared. Models shared less with a copy than with another AI, but only in six of eight prompt wordings. The study required seven, so the question stays open. <a href="/tinylabs/#mirror-match">Read the full experiment</a></p>
+      </div>
+    </section>
+
+    <section class="lab" aria-labelledby="projects">
+      <div class="wrap">
+        <div class="lab-head">
+          <h2 id="projects"><a href="/tinylabs/">TinyLabs</a></h2>
+          <p>That was one of five experiments. Each had a one-dollar budget, and all five together cost less than one cent.</p>
+        </div>
+        <ul class="questions">
+          <li><a href="/tinylabs/#tiny-auction-house">Can the highest bidder pick the right answer?</a><p>The highest bidder got nine of ten answers right. A random pick got five. Most auctions never reached the scoreboard.</p></li>
+          <li><a href="/tinylabs/#solo-vs-squad">Can a second AI catch the first one’s mistakes?</a><p>A second model fixed three answers and spoiled five. The solo solver finished ahead in the 27 usable trials.</p></li>
+          <li><a href="/tinylabs/#donor-village">Does generosity travel down the line?</a><p>The last resident donated 23 times after a gift and 25 times with no history. The opening example left no clear trace.</p></li>
+          <li><a href="/tinylabs/#axelrods-tournament">Would AI cooperate more in a rematch?</a><p>Cooperation reached 45.4% in rematches and 3.0% in single meetings. Only ten tournaments counted.</p></li>
+        </ul>
+      </div>
     </section>
   </main>
 </body>
